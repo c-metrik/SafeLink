@@ -6,6 +6,9 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-location"
+    ],
     "ios": {
       "supportsTablet": true
     },
@@ -16,7 +19,12 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "package": "com.c-metrik.SafeLink"
+      "package": "com.cmetrik.safelink",
+      "permissions": [
+          "android.permission.ACCESS_COARSE_LOCATION",
+          "android.permission.ACCESS_FINE_LOCATION",
+          "android.permission.SEND_SMS"
+        ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
