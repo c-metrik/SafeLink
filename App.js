@@ -17,16 +17,25 @@ export default function App() {
   const [coordinates, setCoordinates] = useState(null);
   const [status, setStatus] = useState('Ready');
 
-  const checkSmsSupport = async () => {
-    try {
-      const supported = await SafelinkSms.isSmsSupported();
+  const checkDeviceStatus = async () => {
+      try {
+        const phonePermission = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.READ_PHONE_STATE
+        );
 
-      setStatus(
-        supported ? 'SMS supported' : 'SMS not supported'
-      );
-    } catch (error) {
-      setStatus(error.message);
-    }
+        const smsSupported = await SafelinkSms.isSmsSupported();
+        const airplaneMode = await SafelinkSms.isAirplaneModeEnabled();
+        const cellularStatus = await SafelinkSms.getCellularStatus();
+
+        setStatus(
+          `Phone permission: ${phonePermission}\n` +
+          `SMS supported: ${smsSupported}\n` +
+          `Airplane mode: ${airplaneMode}\n` +
+          `Cellular status: ${cellularStatus}`
+        );
+      } catch (error) {
+        setStatus(error.message);
+      }
   };
 
   const getLocation = async () => {
@@ -85,9 +94,26 @@ export default function App() {
         `Location: ${latitude}, ${longitude}\n` +
         mapUrl;
 
-      await SafelinkSms.sendSMS(phone.trim(), message);
+      setStatus('Sending SMS...');
 
-      setStatus('SMS submitted to Android');
+      const result = await SafelinkSms.sendSMS(
+        phone.trim(),
+        message
+      );
+
+      switch (result) {
+        case 'sent':
+          setStatus('SMS successfully sent');
+          break;
+
+        case 'failed':
+          setStatus('SMS transmission failed');
+          break;
+
+        default:
+          setStatus('SMS transmission unconfirmed');
+      }
+
     } catch (error) {
       setStatus(error.message);
     }
@@ -99,8 +125,8 @@ export default function App() {
       <Text>Native functionality test</Text>
 
       <Button
-        title="Check SMS support"
-        onPress={checkSmsSupport}
+        title="Check device status"
+        onPress={checkDeviceStatus}
       />
 
       <Button
