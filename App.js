@@ -1,13 +1,65 @@
+import { useEffect, useState } from 'react';
+import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
+import { navigationTheme } from './src/styles/navigationTheme';
+import { sharedStyles } from './src/styles/sharedStyles';
+import { colors, spacing } from './src/styles/theme';
+
 import RootNavigator from './src/navigation/RootNavigator';
+import { initializeDatabase } from './src/services/databaseService';
 
 export default function App() {
+  const [isReady, setIsReady] = useState(false);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function initialize() {
+      try {
+        await initializeDatabase();
+        setIsReady(true);
+      } catch (error) {
+        console.error('Database initialization failed:', error.stack);
+        setError('Unable to initialize local storage.');
+      }
+    }
+
+    initialize();
+  }, []);
+
+  if (error) {
+    return (
+      <View style={[
+        sharedStyles.container,
+        sharedStyles.centered,
+        { gap: spacing.md }
+      ]}>
+        <Text>{error}</Text>
+      </View>
+    );
+  }
+
+  if (!isReady) {
+    return (
+      <View style={[
+        sharedStyles.container,
+        sharedStyles.centered,
+        { gap: spacing.md }
+      ]}>
+        <ActivityIndicator
+          size="large"
+          color={colors.primary}
+        />
+        <Text>Preparing SafeLink...</Text>
+      </View>
+    );
+  }
+
   return (
     <SafeAreaProvider>
-      <NavigationContainer>
+      <NavigationContainer theme={navigationTheme}>
         <StatusBar style="dark" />
         <RootNavigator />
       </NavigationContainer>

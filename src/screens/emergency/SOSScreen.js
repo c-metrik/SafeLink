@@ -1,8 +1,20 @@
 import { View, Text, StyleSheet } from 'react-native';
 
+import {
+  colors,
+  fontSize,
+  fontWeight,
+  radius,
+} from '../../styles/theme';
+
+import { sharedStyles } from '../../styles/sharedStyles';
+
 export default function SOSScreen() {
   return (
-    <View style={styles.container}>
+    <View style={[
+      sharedStyles.container,
+      sharedStyles.centered
+    ]}>
       <View style={styles.sosButton}>
         <Text style={styles.sosText}>SOS</Text>
         <Text style={styles.instruction}>Preparing...</Text>
@@ -12,27 +24,23 @@ export default function SOSScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#ffffff',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   sosButton: {
     width: 280,
     height: 280,
-    borderRadius: 140,
-    backgroundColor: '#9ca3af',
+    borderRadius: radius.full,
+    backgroundColor: colors.sosPreparing,
     justifyContent: 'center',
     alignItems: 'center',
   },
+
   sosText: {
-    fontSize: 72,
-    fontWeight: 'bold',
-    color: '#ffffff',
+    fontSize: fontSize.sos,
+    fontWeight: fontWeight.bold,
+    color: colors.textInverse,
   },
+
   instruction: {
-    fontSize: 16,
-    color: '#ffffff',
+    fontSize: fontSize.body,
+    color: colors.textInverse,
   },
 });
