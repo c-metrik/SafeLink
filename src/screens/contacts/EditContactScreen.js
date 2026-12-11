@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 
 import ContactForm from '../../components/ContactForm';
+import ContactAvatar from '../../components/ContactAvatar';
 
 import {
     getContactById,
@@ -20,9 +21,6 @@ import { sharedStyles } from '../../styles/sharedStyles';
 import {
     colors,
     spacing,
-    radius,
-    fontSize,
-    fontWeight,
 } from '../../styles/theme';
 
 export default function EditContactScreen({ route, navigation }) {
@@ -109,11 +107,7 @@ export default function EditContactScreen({ route, navigation }) {
                 keyboardShouldPersistTaps="handled"
             >
                 <View style={styles.contactHeader}>
-                    <View style={styles.avatar}>
-                        <Text style={styles.avatarText}>
-                            {contact.name.charAt(0).toUpperCase()}
-                        </Text>
-                    </View>
+                    <ContactAvatar name={contact.name} />
 
                     <Text style={sharedStyles.title}>
                         {contact.name}
@@ -145,20 +139,5 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         gap: spacing.sm,
         marginBottom: spacing.lg,
-    },
-
-    avatar: {
-        width: 96,
-        height: 96,
-        borderRadius: radius.full,
-        backgroundColor: colors.primary,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-
-    avatarText: {
-        fontSize: fontSize.heading,
-        fontWeight: fontWeight.bold,
-        color: colors.textInverse,
     },
 });

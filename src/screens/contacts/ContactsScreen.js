@@ -104,6 +104,15 @@ export default function ContactsScreen({ navigation }) {
     );
   }
 
+  function handleContactSelected(contact) {
+    setAddModalVisible(false);
+
+    navigation.navigate('ImportContact', {
+      name: contact.name,
+      phones: contact.phones,
+    });
+  }
+
   return (
     <View style={sharedStyles.container}>
       <FlatList
@@ -189,6 +198,7 @@ export default function ContactsScreen({ navigation }) {
         visible={addModalVisible}
         onClose={() => setAddModalVisible(false)}
         onContactAdded={loadContacts}
+        onContactSelected={handleContactSelected}
       />
     </View>
   );

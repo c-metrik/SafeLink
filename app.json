@@ -32,6 +32,9 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "blockedPermissions": [
+      "android.permission.WRITE_CONTACTS"
+    ]
   }
 }

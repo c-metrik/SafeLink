@@ -9,8 +9,10 @@ import {
     ScrollView,
     KeyboardAvoidingView,
     StyleSheet,
+    Alert,
 } from 'react-native';
 
+import { requestContactsPermission, pickDeviceContact, } from '../services/phonebookService';
 import ContactForm from './ContactForm';
 import { addContact } from '../services/databaseService';
 import { generateId } from '../utils/idGenerator';
@@ -21,6 +23,7 @@ export default function AddContactModal({
     visible,
     onClose,
     onContactAdded,
+    onContactSelected,
 }) {
     const insets = useSafeAreaInsets();
     const [saving, setSaving] = useState(false);
@@ -31,6 +34,37 @@ export default function AddContactModal({
 
         setError(null);
         onClose();
+    }
+
+    async function handleImportContact() {
+        try {
+            const permission = await requestContactsPermission();
+
+            if (!permission.granted) {
+                Alert.alert(
+                    'Permission required',
+                    'Allow contacts access to import from your phonebook.'
+                );
+                return;
+            }
+
+            const contact = await pickDeviceContact();
+
+            if (!contact) {
+                return;
+            }
+
+            onContactSelected({
+                name: contact.name || '',
+                phones: contact.phones.map((phone) => ({
+                    label: phone.label || 'Phone',
+                    number: phone.number || '',
+                })),
+            });
+        } catch (error) {
+            console.error('Failed to import contact:', error);
+            setError('Unable to access phonebook.');
+        }
     }
 
     async function handleAddContact({ name, phone }) {
@@ -81,6 +115,17 @@ export default function AddContactModal({
                             Add contact
                         </Text>
 
+                        <Button
+                            title="Import from phonebook"
+                            color={colors.primary}
+                            onPress={handleImportContact}
+                            disabled={saving}
+                        />
+
+                        <Text style={styles.separator}>
+                            or enter manually
+                        </Text>
+
                         {error && (
                             <Text style={sharedStyles.error}>
                                 {error}
@@ -120,6 +165,11 @@ const styles = StyleSheet.create({
         borderTopLeftRadius: radius.large,
         borderTopRightRadius: radius.large,
         maxHeight: '90%',
+    },
+
+    separator: {
+        textAlign: 'center',
+        color: colors.textSecondary,
     },
 
     formContent: {

@@ -1,5 +1,6 @@
 import { View, Text, TextInput, Button } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
+import { useEffect } from 'react';
 
 import {
     validateContactName,
@@ -18,7 +19,13 @@ export default function ContactForm({
     submitLabel = 'Save contact',
     saving = false,
 }) {
-    const { control, handleSubmit, formState: { errors }, } = useForm({ defaultValues: { name: initialName, phone: initialPhone, }, });
+    const { control, handleSubmit, setValue, formState: { errors }, } = useForm({ defaultValues: { name: initialName, phone: initialPhone, }, });
+    
+    useEffect(() => {
+        setValue('phone', initialPhone, {
+            shouldValidate: false,
+        });
+    }, [initialPhone, setValue]);
 
     function submitForm(data) {
         return onSubmit({
