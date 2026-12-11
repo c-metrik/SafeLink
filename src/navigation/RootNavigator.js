@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import SOSScreen from '../screens/emergency/SOSScreen';
 import SettingsNavigator from './SettingsNavigator';
+import EditContactScreen from '../screens/contacts/EditContactScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -21,6 +22,12 @@ export default function RootNavigator() {
             />
           ),
         })}
+      />
+
+      <Stack.Screen
+        name="EditContact"
+        component={EditContactScreen}
+        options={{ title: 'Edit contact' }}
       />
 
       <Stack.Screen

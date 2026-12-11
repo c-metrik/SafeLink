@@ -1,4 +1,5 @@
 import * as SQLite from 'expo-sqlite';
+import { MAX_CONTACTS } from '../constants/appConfig';
 
 let databasePromise;
 
@@ -43,5 +44,59 @@ export async function saveProfile(name) {
      VALUES (1, ?)
      ON CONFLICT(id) DO UPDATE SET name = excluded.name`,
     [name]
+  );
+}
+
+export async function getContacts() {
+  const db = await getDatabase();
+
+  return await db.getAllAsync(
+    'SELECT * FROM contacts ORDER BY name COLLATE NOCASE'
+  );
+}
+
+export async function getContactById(id) {
+  const db = await getDatabase();
+
+  return await db.getFirstAsync(
+    'SELECT * FROM contacts WHERE id = ?',
+    [id]
+  );
+}
+
+export async function addContact(id, name, phone) {
+  const db = await getDatabase();
+
+  const result = await db.runAsync(
+    `INSERT INTO contacts (id, name, phone)
+     SELECT ?, ?, ?
+     WHERE (SELECT COUNT(*) FROM contacts) < ?`,
+    [id, name, phone, MAX_CONTACTS]
+  );
+
+  if (result.changes === 0) {
+    throw new Error(
+      `You can only have ${MAX_CONTACTS} trusted contacts.`
+    );
+  }
+}
+
+export async function updateContact(id, name, phone) {
+  const db = await getDatabase();
+
+  await db.runAsync(
+    `UPDATE contacts
+     SET name = ?, phone = ?
+     WHERE id = ?`,
+    [name, phone, id]
+  );
+}
+
+export async function deleteContact(id) {
+  const db = await getDatabase();
+
+  await db.runAsync(
+    'DELETE FROM contacts WHERE id = ?',
+    [id]
   );
 }
