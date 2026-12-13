@@ -1,10 +1,12 @@
 import { Button } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import RegisterScreen from '../screens/auth/RegisterScreen';
 
 import SOSScreen from '../screens/emergency/SOSScreen';
 import SettingsNavigator from './SettingsNavigator';
 import EditContactScreen from '../screens/contacts/EditContactScreen';
 import ImportContactScreen from '../screens/contacts/ImportContactScreen';
+import LoginScreen from '../screens/auth/LoginScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -26,9 +28,21 @@ export default function RootNavigator() {
       />
 
       <Stack.Screen
+        name="Register"
+        component={RegisterScreen}
+        options={{ title: 'Create account' }}
+      />
+
+      <Stack.Screen
         name="EditContact"
         component={EditContactScreen}
         options={{ title: 'Edit contact' }}
+      />
+
+      <Stack.Screen
+        name="Login"
+        component={LoginScreen}
+        options={{ title: 'Sign in' }}
       />
 
       <Stack.Screen

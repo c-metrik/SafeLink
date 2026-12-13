@@ -100,3 +100,56 @@ export async function deleteContact(id) {
     [id]
   );
 }
+
+export async function getLocalSnapshot() {
+  const db = await getDatabase();
+
+  let snapshot;
+
+  await db.withExclusiveTransactionAsync(async (txn) => {
+    const profile = await txn.getFirstAsync(
+      'SELECT name FROM profile WHERE id = 1'
+    );
+
+    const contacts = await txn.getAllAsync(
+      `SELECT id, name, phone
+             FROM contacts
+             ORDER BY name COLLATE NOCASE`
+    );
+
+    snapshot = {
+      profile,
+      contacts,
+    };
+  });
+
+  return snapshot;
+}
+
+export async function replaceLocalSnapshot(snapshot) {
+  const db = await getDatabase();
+
+  await db.withExclusiveTransactionAsync(async (txn) => {
+    await txn.runAsync(
+      `INSERT INTO profile (id, name)
+             VALUES (1, ?)
+             ON CONFLICT(id)
+             DO UPDATE SET name = excluded.name`,
+      snapshot.profile.name
+    );
+
+    await txn.runAsync(
+      'DELETE FROM contacts'
+    );
+
+    for (const contact of snapshot.contacts) {
+      await txn.runAsync(
+        `INSERT INTO contacts (id, name, phone)
+                 VALUES (?, ?, ?)`,
+        contact.id,
+        contact.name,
+        contact.phone
+      );
+    }
+  });
+}

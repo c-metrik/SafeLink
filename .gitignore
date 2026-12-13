@@ -3,6 +3,10 @@
 # dependencies
 node_modules/
 
+# Environment configuration
+.env
+.env.local
+
 # Expo
 .expo/
 dist/
