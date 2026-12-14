@@ -18,5 +18,17 @@ export function getCloudErrorMessage(error, fallback) {
         return 'Save your owner name before backing up.';
     }
 
+    if (error?.code === 'invalid_credentials') {
+        return 'Incorrect email or password.';
+    }
+
+    if (error?.code === 'user_already_exists') {
+        return 'An account with this email already exists.';
+    }
+
+    if (error?.code === 'email_not_confirmed') {
+        return 'Please confirm your email address first.';
+    }
+
     return fallback;
 }

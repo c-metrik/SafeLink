@@ -1,6 +1,8 @@
 import { Button } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import RegisterScreen from '../screens/auth/RegisterScreen';
+import { useAuth } from '../context/AuthContext';
+import CloudBackupScreen from '../screens/settings/CloudBackupScreen';
 
 import SOSScreen from '../screens/emergency/SOSScreen';
 import SettingsNavigator from './SettingsNavigator';
@@ -11,6 +13,8 @@ import LoginScreen from '../screens/auth/LoginScreen';
 const Stack = createNativeStackNavigator();
 
 export default function RootNavigator() {
+  const { isAuthenticated } = useAuth();
+
   return (
     <Stack.Navigator initialRouteName="SOS">
       <Stack.Screen
@@ -26,6 +30,14 @@ export default function RootNavigator() {
           ),
         })}
       />
+
+      {isAuthenticated && (
+        <Stack.Screen
+          name="CloudBackup"
+          component={CloudBackupScreen}
+          options={{ title: 'Cloud backup details' }}
+        />
+      )}
 
       <Stack.Screen
         name="Register"

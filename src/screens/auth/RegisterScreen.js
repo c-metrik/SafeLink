@@ -11,6 +11,7 @@ import {
 
 import { Controller, useForm } from 'react-hook-form';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { getCloudErrorMessage } from '../../utils/errorMessages';
 
 import PasswordInput from '../../components/PasswordInput';
 import PasswordRequirements from '../../components/PasswordRequirements';
@@ -65,7 +66,7 @@ export default function RegisterScreen({ navigation }) {
             navigation.goBack();
         } catch (error) {
             setError(
-                error.message || 'Unable to create account.'
+                getCloudErrorMessage(error), 'Unable to create account. Please try again.'
             );
         } finally {
             setSubmitting(false);

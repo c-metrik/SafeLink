@@ -9,6 +9,8 @@ import {
     StyleSheet,
 } from 'react-native';
 
+import { getCloudErrorMessage } from '../../utils/errorMessages';
+
 import { Controller, useForm } from 'react-hook-form';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -49,7 +51,7 @@ export default function LoginScreen({ navigation }) {
             navigation.goBack();
         } catch (error) {
             setError(
-                error.message || 'Unable to sign in.'
+                getCloudErrorMessage(error), 'Unable to sign in. Please try again.'
             );
         } finally {
             setSubmitting(false);

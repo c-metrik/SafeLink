@@ -1,6 +1,9 @@
 import { requireSupabase } from './supabaseClient';
+import { requireInternetConnection } from './networkService';
 
 export async function register(email, password) {
+    await requireInternetConnection();
+
     const client = requireSupabase();
 
     const { data, error } = await client.auth.signUp({
@@ -16,6 +19,8 @@ export async function register(email, password) {
 }
 
 export async function login(email, password) {
+    await requireInternetConnection();
+    
     const client = requireSupabase();
 
     const { data, error } = await client.auth.signInWithPassword({

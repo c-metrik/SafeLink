@@ -271,6 +271,11 @@ export default function ProfileScreen({ navigation }) {
                     {isCloudConfigured && !authLoading && isAuthenticated && (
                         <>
                             <Button
+                                title="View cloud backup"
+                                onPress={() => navigation.navigate('CloudBackup')}
+                                disabled={isCloudBusy || saving}
+                            />
+                            <Button
                                 title={
                                     cloudOperation === 'backup'
                                         ? 'Backing up...'
