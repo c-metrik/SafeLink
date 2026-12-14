@@ -1,5 +1,4 @@
 import 'react-native-url-polyfill/auto';
-
 import { createClient } from '@supabase/supabase-js';
 import { secureStorage } from './secureStorage';
 
@@ -27,7 +26,6 @@ function initializeSupabase() {
 }
 
 export const supabase = initializeSupabase();
-
 export const isCloudConfigured = supabase !== null;
 
 export function requireSupabase() {

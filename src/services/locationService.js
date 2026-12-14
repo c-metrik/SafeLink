@@ -1,10 +1,5 @@
 import * as Location from 'expo-location';
-
-import {
-    LOCATION_MAX_AGE,
-    LOCATION_UPDATE_INTERVAL,
-    LOCATION_MAX_ACCURACY,
-} from '../constants/appConfig';
+import { LOCATION_MAX_AGE, LOCATION_UPDATE_INTERVAL, LOCATION_MAX_ACCURACY, } from '../constants/appConfig';
 
 export async function getLocationPermission() {
     return await Location.getForegroundPermissionsAsync();

@@ -1,8 +1,4 @@
-import {
-  MAX_OWNER_NAME_LENGTH,
-  MAX_CONTACT_NAME_LENGTH,
-  MAX_CONTACTS,
-} from '../constants/appConfig';
+import { MAX_OWNER_NAME_LENGTH, MAX_CONTACT_NAME_LENGTH, MAX_CONTACTS, } from '../constants/appConfig';
 
 
 export function validateOwnerName(name) {
@@ -84,10 +80,7 @@ export function validatePassword(password) {
   return failedRequirement?.error ?? null;
 }
 
-export function validatePasswordConfirmation(
-  confirmation,
-  password
-) {
+export function validatePasswordConfirmation( confirmation, password ) {
   if (!confirmation) {
     return 'Please confirm your password.';
   }

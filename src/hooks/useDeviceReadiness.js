@@ -1,32 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
-
 import { getDeviceStatus } from '../services/deviceService';
-
-import {
-    getLocationStatus,
-    isValidLocation,
-    watchLocation,
-} from '../services/locationService';
-
-import {
-    getProfile,
-    getContacts,
-} from '../services/databaseService';
-
-import {
-    isSmsComposerAvailable,
-} from '../services/smsService';
-
-import {
-    DEVICE_CHECK_INTERVAL,
-    LOCATION_UPDATE_INTERVAL,
-    LOCATION_TIMEOUT,
-    LOCATION_MAX_AGE,
-} from '../constants/appConfig';
-
+import { getLocationStatus, isValidLocation, watchLocation, } from '../services/locationService';
+import { getProfile, getContacts, } from '../services/databaseService';
+import { isSmsComposerAvailable, } from '../services/smsService';
+import { DEVICE_CHECK_INTERVAL, LOCATION_UPDATE_INTERVAL, LOCATION_TIMEOUT, LOCATION_MAX_AGE, } from '../constants/appConfig';
 import { getLocationAge } from '../utils/locationAge';
-
 
 export function useDeviceReadiness(isMonitoringEnabled) {
 
