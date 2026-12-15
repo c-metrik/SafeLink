@@ -1,5 +1,8 @@
 import DeviceSection from '../DeviceSection';
 import StatusRow from '../StatusRow';
+import ResolutionButton from './ResolutionButton';
+import { openAirplaneModeSettings, openNetworkSettings, } from '../../services/deviceService';
+import { resolvePhoneStatePermission, } from '../../services/permissionService';
 
 export default function CellularSection({
     deviceStatus,
@@ -62,6 +65,33 @@ export default function CellularSection({
                 status={status}
                 description={description}
             />
+            {deviceStatus?.airplaneModeEnabled && (
+                <ResolutionButton
+                    title="Airplane mode settings"
+                    onAction={openAirplaneModeSettings}
+                />
+            )}
+
+            {deviceStatus &&
+                !deviceStatus.airplaneModeEnabled &&
+                ['unavailable', 'emergency_only', 'disabled'].includes(
+                    deviceStatus.cellularStatus
+                ) && (
+                    <ResolutionButton
+                        title="Network settings"
+                        onAction={openNetworkSettings}
+                    />
+                )
+            }
+
+            {deviceStatus &&
+                !deviceStatus.phoneStatePermissionGranted && (
+                    <ResolutionButton
+                        title="Allow cellular status checks"
+                        onAction={resolvePhoneStatePermission}
+                    />
+                )
+            }
         </DeviceSection>
     );
 }

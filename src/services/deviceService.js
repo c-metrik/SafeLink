@@ -1,4 +1,4 @@
-import { PermissionsAndroid } from 'react-native';
+import { PermissionsAndroid, Linking } from 'react-native';
 
 import SafelinkSms from '../../modules/safelink-sms/src/SafelinkSmsModule';
 
@@ -61,4 +61,36 @@ export async function getDeviceStatus() {
         smsPermissionGranted,
         phoneStatePermissionGranted,
     };
+}
+
+async function openAndroidSettings(action) {
+    try {
+        await Linking.sendIntent(action);
+    } catch {
+        await Linking.sendIntent(
+            'android.settings.SETTINGS'
+        );
+    }
+}
+
+export async function openAppSettings() {
+    await Linking.openSettings();
+}
+
+export async function openAirplaneModeSettings() {
+    await openAndroidSettings(
+        'android.settings.AIRPLANE_MODE_SETTINGS'
+    );
+}
+
+export async function openNetworkSettings() {
+    await openAndroidSettings(
+        'android.settings.WIRELESS_SETTINGS'
+    );
+}
+
+export async function openLocationSettings() {
+    await openAndroidSettings(
+        'android.settings.LOCATION_SOURCE_SETTINGS'
+    );
 }

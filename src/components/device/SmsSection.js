@@ -1,5 +1,7 @@
 import DeviceSection from '../DeviceSection';
 import StatusRow from '../StatusRow';
+import ResolutionButton from './ResolutionButton';
+import { resolveSmsPermission, } from '../../services/permissionService';
 
 export default function SmsSection({
     deviceStatus,
@@ -52,6 +54,14 @@ export default function SmsSection({
                 status={status}
                 description={description}
             />
+            {deviceStatus?.smsSupported &&
+                !deviceStatus.smsPermissionGranted && (
+                    <ResolutionButton
+                        title="Allow automatic SMS"
+                        onAction={resolveSmsPermission}
+                    />
+                )
+            }
         </DeviceSection>
     );
 }

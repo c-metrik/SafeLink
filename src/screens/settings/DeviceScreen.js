@@ -9,7 +9,7 @@ import ConfigurationSection from '../../components/device/ConfigurationSection';
 import { sharedStyles } from '../../styles/sharedStyles';
 import { spacing } from '../../styles/theme';
 
-export default function DeviceScreen() {
+export default function DeviceScreen({ navigation }) {
   const readiness = useReadiness();
   const insets = useSafeAreaInsets();
 
@@ -19,17 +19,13 @@ export default function DeviceScreen() {
       contentContainerStyle={[
         sharedStyles.content,
         {
-          gap: spacing.sm,
+          gap: spacing.lg,
           paddingBottom: spacing.xl + insets.bottom,
         },
       ]}
     >
       <Text style={sharedStyles.title}>
-        Device readiness
-      </Text>
-
-      <Text style={sharedStyles.sm}>
-        Prepare your device for emergency activation.
+        Device status:
       </Text>
 
       <ReadinessSummary
@@ -65,6 +61,8 @@ export default function DeviceScreen() {
         contacts={readiness.contacts}
         isPreparing={readiness.isPreparing}
         error={readiness.error}
+        onConfigureContacts={() => navigation.navigate('Contacts')}
+        onConfigureProfile={() => navigation.navigate('Profile')}
       />
     </ScrollView>
   );

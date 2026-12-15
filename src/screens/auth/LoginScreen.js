@@ -1,27 +1,11 @@
 import { useState } from 'react';
-import {
-    View,
-    Text,
-    TextInput,
-    Button,
-    ScrollView,
-    KeyboardAvoidingView,
-    StyleSheet,
-} from 'react-native';
-
+import { View, Text, TextInput, Button, ScrollView, KeyboardAvoidingView, StyleSheet,} from 'react-native';
 import { getCloudErrorMessage } from '../../utils/errorMessages';
-
 import { Controller, useForm } from 'react-hook-form';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
 import PasswordInput from '../../components/PasswordInput';
 import { login } from '../../services/authService';
-
-import {
-    validateEmail,
-    validateLoginPassword,
-} from '../../utils/validation';
-
+import { validateEmail, validateLoginPassword, } from '../../utils/validation';
 import { sharedStyles } from '../../styles/sharedStyles';
 import { spacing } from '../../styles/theme';
 

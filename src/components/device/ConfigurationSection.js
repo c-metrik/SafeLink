@@ -2,12 +2,16 @@ import DeviceSection from '../DeviceSection';
 import StatusRow from '../StatusRow';
 import { MAX_CONTACTS } from '../../constants/appConfig';
 import { validateOwnerName } from '../../utils/validation';
+import ResolutionButton from './ResolutionButton';
+
 
 export default function ConfigurationSection({
     profile,
     contacts,
     isPreparing,
     error,
+    onConfigureContacts,
+    onConfigureProfile,
 }) {
     const hasContacts = contacts.length > 0;
 
@@ -41,6 +45,12 @@ export default function ConfigurationSection({
                                 : undefined
                     }
                 />
+                {!error && !isPreparing && !hasContacts && (
+                    <ResolutionButton
+                        title="Configure contacts"
+                        onAction={onConfigureContacts}
+                    />
+                )}
             </DeviceSection>
 
             <DeviceSection>
@@ -67,6 +77,12 @@ export default function ConfigurationSection({
                             : undefined
                     }
                 />
+                {!error && !isPreparing && !hasOwnerProfile && (
+                    <ResolutionButton
+                        title="Configure profile"
+                        onAction={onConfigureProfile}
+                    />
+                )}
             </DeviceSection>
         </>
     );

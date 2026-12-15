@@ -4,6 +4,10 @@ import StatusRow from '../StatusRow';
 import DetailRow from '../DetailRow';
 import { formatLocationAge } from '../../utils/locationAge';
 import { colors, spacing, radius, } from '../../styles/theme';
+import ResolutionButton from './ResolutionButton';
+import { resolveLocationPermission, } from '../../services/permissionService';
+import { enableLocationServices, } from '../../services/locationService';
+
 
 export default function LocationSection({
     location,
@@ -98,6 +102,21 @@ export default function LocationSection({
                     value={ageLabel}
                 />
             </View>
+            {locationStatus &&
+                !locationStatus.permissionGranted && (
+                    <ResolutionButton
+                        title="Allow location access"
+                        onAction={resolveLocationPermission}
+                    />
+                )
+            }
+
+            {locationStatus && !locationStatus.enabled && (
+                <ResolutionButton
+                    title="Enable location"
+                    onAction={enableLocationServices}
+                />
+            )}
         </DeviceSection>
     );
 }

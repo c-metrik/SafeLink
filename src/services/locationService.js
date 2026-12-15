@@ -1,5 +1,7 @@
 import * as Location from 'expo-location';
 import { LOCATION_MAX_AGE, LOCATION_UPDATE_INTERVAL, LOCATION_MAX_ACCURACY, } from '../constants/appConfig';
+import { openLocationSettings } from './deviceService';
+
 
 export async function getLocationPermission() {
     return await Location.getForegroundPermissionsAsync();
@@ -71,4 +73,14 @@ export async function watchLocation(onLocation, onError) {
         onLocation,
         onError
     );
+}
+
+export async function enableLocationServices() {
+    try {
+        await Location.enableNetworkProviderAsync();
+    } catch {
+        if (!(await isLocationEnabled())) {
+            await openLocationSettings();
+        }
+    }
 }

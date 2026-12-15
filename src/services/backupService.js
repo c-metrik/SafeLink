@@ -1,9 +1,6 @@
 import { getLocalSnapshot, replaceLocalSnapshot, } from './databaseService';
-
 import { uploadRemoteSnapshot, fetchRemoteSnapshot, } from './supabaseService';
-
 import { requireInternetConnection, } from './networkService';
-
 import { validateSnapshot } from '../utils/validation';
 
 export async function backupToCloud() {
