@@ -8,6 +8,7 @@ import SettingsNavigator from './SettingsNavigator';
 import EditContactScreen from '../screens/contacts/EditContactScreen';
 import ImportContactScreen from '../screens/contacts/ImportContactScreen';
 import LoginScreen from '../screens/auth/LoginScreen';
+import { colors, fontSize, fontWeight, } from '../styles/theme';
 
 const Stack = createNativeStackNavigator();
 
@@ -15,7 +16,22 @@ export default function RootNavigator() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <Stack.Navigator initialRouteName="SOS">
+    <Stack.Navigator initialRouteName="SOS"
+      screenOptions={{
+        headerStyle: {
+          backgroundColor: colors.primaryDark,
+        },
+        headerTintColor: colors.textInverse,
+        headerTitleStyle: {
+          fontSize: fontSize.title,
+          fontWeight: fontWeight.medium,
+        },
+        headerShadowVisible: false,
+        contentStyle: {
+          backgroundColor: colors.background,
+        },
+      }}
+    >
       <Stack.Screen
         name="SOS"
         component={SOSScreen}
@@ -23,6 +39,7 @@ export default function RootNavigator() {
           title: 'SafeLink',
           headerRight: () => (
             <IconButton
+              color={colors.textInverse}
               name="settings"
               onPress={() => navigation.navigate('Settings')}
               accessibilityLabel="Settings"

@@ -1,24 +1,32 @@
 export const colors = {
-    background: '#ffffff',
-    surface: '#ffffff',
+    // Brand
+    brand: '#E95420',
+    primary: '#77216F',
+    primaryDark: '#2C001E',
+    accent: '#F5A078',
 
-    text: '#111827',
-    textSecondary: '#666666',
-    textInverse: '#ffffff',
+    // Interface
+    background: '#202020',
+    surface: '#303030',
+    border: '#454545',
 
-    primary: '#2563eb',
-    border: '#cccccc',
+    // Typography
+    text: '#F5F5F5',
+    textSecondary: '#B8B8B8',
+    textInverse: '#FFFFFF',
 
-    success: '#16a34a',
-    warning: '#ea580c',
-    danger: '#dc2626',
-    disabled: '#9ca3af',
+    // Semantic colors
+    success: '#4ADE80',
+    warning: '#FB923C',
+    danger: '#F87171',
+    disabled: '#505050',
 
-    sosReady: '#dc2626',
-    sosPreparing: '#9ca3af',
-    sosSending: '#ea580c',
-    sosSuccess: '#16a34a',
-    sosFailed: '#991b1b',
+    // Emergency states
+    sosReady: '#DC2626',
+    sosPreparing: '#505050',
+    sosSending: '#C2410C',
+    sosSuccess: '#15803D',
+    sosFailed: '#991B1B',
 };
 
 export const spacing = {

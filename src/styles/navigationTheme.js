@@ -1,15 +1,15 @@
-import { DefaultTheme } from '@react-navigation/native';
+import { DarkTheme } from '@react-navigation/native';
 import { colors } from './theme';
 
 export const navigationTheme = {
-  ...DefaultTheme,
+  ...DarkTheme,
 
   colors: {
-    ...DefaultTheme.colors,
+    ...DarkTheme.colors,
 
-    primary: colors.primary,
+    primary: colors.accent,
     background: colors.background,
-    card: colors.background,
+    card: colors.surface,
     text: colors.text,
     border: colors.border,
     notification: colors.danger,

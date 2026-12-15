@@ -6,16 +6,16 @@ import { getCloudErrorMessage } from '../../utils/errorMessages';
 import PasswordInput from '../../components/PasswordInput';
 import PasswordRequirements from '../../components/PasswordRequirements';
 import { register } from '../../services/authService';
-import { validateEmail, validatePassword, validatePasswordConfirmation,} from '../../utils/validation';
+import { validateEmail, validatePassword, validatePasswordConfirmation, } from '../../utils/validation';
 import { sharedStyles } from '../../styles/sharedStyles';
-import { spacing } from '../../styles/theme';
+import { spacing, colors, radius } from '../../styles/theme';
+import Feather from '@expo/vector-icons/Feather';
+
 
 export default function RegisterScreen({ navigation }) {
     const insets = useSafeAreaInsets();
-
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState(null);
-
     const {
         control,
         handleSubmit,
@@ -49,7 +49,7 @@ export default function RegisterScreen({ navigation }) {
             navigation.goBack();
         } catch (error) {
             setError(
-                getCloudErrorMessage(error), 'Unable to create account. Please try again.'
+                getCloudErrorMessage(error, 'Unable to create account. Please try again.')
             );
         } finally {
             setSubmitting(false);
@@ -70,17 +70,22 @@ export default function RegisterScreen({ navigation }) {
                     },
                 ]}
             >
-                <Text style={sharedStyles.title}>
-                    Create account
-                </Text>
+                <View style={styles.header}>
+                    <View style={styles.headerIcon}>
+                        <Feather
+                            name="user-plus"
+                            size={32}
+                            color={colors.accent}
+                        />
+                    </View>
 
-                <Text style={sharedStyles.description}>
-                    Create an account to back up and restore
-                    your SafeLink profile and trusted contacts.
-                </Text>
+                    <Text style={styles.headerDescription}>
+                        Create an account to back up your profile and trusted contacts and restore them on any device.
+                    </Text>
+                </View>
 
                 <View style={styles.field}>
-                    <Text style={sharedStyles.label}>
+                    <Text style={sharedStyles.label} placeholderTextColor={colors.textSecondary}>
                         Email
                     </Text>
 
@@ -100,6 +105,7 @@ export default function RegisterScreen({ navigation }) {
                                 onChangeText={onChange}
                                 onBlur={onBlur}
                                 placeholder="Enter email"
+                                placeholderTextColor={colors.textSecondary}
                                 keyboardType="email-address"
                                 autoCapitalize="none"
                                 autoCorrect={false}
@@ -197,14 +203,48 @@ export default function RegisterScreen({ navigation }) {
                     }
                     onPress={handleSubmit(handleRegister)}
                     disabled={submitting}
+                    color={colors.primary}
                 />
+
+                <View style={styles.feedback}>
+                    <Text
+                        style={sharedStyles.error}
+                        accessibilityLiveRegion="polite"
+                    >
+                        {error || ''}
+                    </Text>
+                </View>
             </ScrollView>
         </KeyboardAvoidingView>
     );
 }
 
 const styles = StyleSheet.create({
+    header: {
+        alignItems: 'center',
+        gap: spacing.md,
+        marginBottom: spacing.md,
+    },
+
+    headerIcon: {
+        width: 72,
+        height: 72,
+        borderRadius: radius.large,
+        backgroundColor: colors.surface,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+
+    headerDescription: {
+        ...sharedStyles.description,
+        textAlign: 'center',
+    },
+
     field: {
         gap: spacing.sm,
+    },
+
+    feedback: {
+        minHeight: 48,
     },
 });

@@ -22,6 +22,7 @@ export default function PasswordInput({
                 onChangeText={onChangeText}
                 onBlur={onBlur}
                 placeholder={placeholder}
+                placeholderTextColor={colors.textSecondary}
                 secureTextEntry={!isVisible}
                 autoCapitalize="none"
                 autoCorrect={false}

@@ -2,21 +2,14 @@ import { useEffect, useState } from 'react';
 import { backupToCloud, restoreFromCloud, } from '../../services/backupService';
 import { useAuth } from '../../context/AuthContext';
 import { sharedStyles } from '../../styles/sharedStyles';
-import { spacing, colors } from '../../styles/theme';
+import { spacing, colors, radius, fontSize, fontWeight } from '../../styles/theme';
 import { getProfile, saveProfile, } from '../../services/databaseService';
 import { validateOwnerName } from '../../utils/validation';
 import { logout } from '../../services/authService';
 import { getCloudErrorMessage, } from '../../utils/errorMessages';
-import {
-    View,
-    Text,
-    TextInput,
-    Button,
-    KeyboardAvoidingView,
-    ScrollView,
-    StyleSheet,
-    Alert,
-} from 'react-native';
+import { View, Text, TextInput, Button, KeyboardAvoidingView, ScrollView, StyleSheet, Alert, Pressable } from 'react-native';
+import Feather from '@expo/vector-icons/Feather';
+
 
 export default function ProfileScreen({ navigation }) {
     const [cloudOperation, setCloudOperation] = useState(null);
@@ -189,7 +182,7 @@ export default function ProfileScreen({ navigation }) {
             behavior="height"
         >
             <ScrollView
-                contentContainerStyle={sharedStyles.content}
+                contentContainerStyle={[sharedStyles.content, styles.content]}
                 keyboardShouldPersistTaps="handled"
             >
                 <Text style={sharedStyles.title}>Owner profile</Text>
@@ -219,27 +212,68 @@ export default function ProfileScreen({ navigation }) {
                 <Button
                     title={saving ? 'Saving...' : 'Save profile'}
                     onPress={handleSave}
-                    disabled={loading || saving}
+                    disabled={loading || saving || isCloudBusy}
                     color={colors.primary}
                 />
 
-                {error && (
-                    <Text style={sharedStyles.error}>{error}</Text>
-                )}
-
-                {message && (
-                    <Text style={sharedStyles.success}>{message}</Text>
-                )}
+                <View style={styles.profileFeedback}>
+                    <Text
+                        accessibilityLiveRegion="polite"
+                        style={
+                            error
+                                ? sharedStyles.error
+                                : sharedStyles.success
+                        }
+                    >
+                        {error || message || ''}
+                    </Text>
+                </View>
 
                 <View style={styles.accountSection}>
-                    <Text style={sharedStyles.title}>
-                        Cloud backup
-                    </Text>
+                    <View style={styles.accountHeader}>
+                        <Text style={[
+                            sharedStyles.title,
+                            styles.accountTitle,
+                        ]}>
+                            Cloud backup
+                        </Text>
+
+                        {isCloudConfigured &&
+                            !authLoading &&
+                            isAuthenticated && (
+                                <Pressable
+                                    onPress={confirmLogout}
+                                    disabled={isCloudBusy || saving}
+                                    accessibilityRole="button"
+                                    accessibilityLabel="Sign out"
+                                    accessibilityState={{
+                                        disabled: isCloudBusy || saving,
+                                    }}
+                                    style={({ pressed }) => [
+                                        styles.signOutButton,
+                                        pressed && styles.signOutPressed,
+                                        (isCloudBusy || saving) &&
+                                        styles.signOutDisabled,
+                                    ]}
+                                >
+                                    <Feather
+                                        name="log-out"
+                                        size={16}
+                                        color={colors.danger}
+                                    />
+
+                                    <Text style={styles.signOutText}>
+                                        {cloudOperation === 'logout'
+                                            ? 'Signing out...'
+                                            : 'Sign out'}
+                                    </Text>
+                                </Pressable>
+                            )}
+                    </View>
 
                     <Text style={sharedStyles.description}>
-                        Create an account to back up and restore your
-                        owner profile and trusted contacts.
-                        An account is not required to use SafeLink.
+                        Back up and restore your profile and trusted contacts.
+                        An account is optional.
                     </Text>
 
                     <Text style={sharedStyles.label}>
@@ -257,11 +291,13 @@ export default function ProfileScreen({ navigation }) {
                         !isAuthenticated && (
                             <>
                                 <Button
+                                    color={colors.primary}
                                     title="Sign in"
                                     onPress={() => navigation.navigate('Login')}
                                 />
 
                                 <Button
+                                    color={colors.primary}
                                     title="Create account"
                                     onPress={() => navigation.navigate('Register')}
                                 />
@@ -274,7 +310,9 @@ export default function ProfileScreen({ navigation }) {
                                 title="View cloud backup"
                                 onPress={() => navigation.navigate('CloudBackup')}
                                 disabled={isCloudBusy || saving}
+                                color={colors.primary}
                             />
+
                             <Button
                                 title={
                                     cloudOperation === 'backup'
@@ -283,6 +321,7 @@ export default function ProfileScreen({ navigation }) {
                                 }
                                 onPress={confirmBackup}
                                 disabled={isCloudBusy || saving}
+                                color={colors.primary}
                             />
 
                             <Button
@@ -293,32 +332,23 @@ export default function ProfileScreen({ navigation }) {
                                 }
                                 onPress={confirmRestore}
                                 disabled={isCloudBusy || saving}
-                            />
-
-                            <Button
-                                title={
-                                    cloudOperation === 'logout'
-                                        ? 'Signing out...'
-                                        : 'Sign out'
-                                }
-                                onPress={confirmLogout}
-                                disabled={isCloudBusy || saving}
-                                color={colors.danger}
+                                color={colors.primary}
                             />
                         </>
                     )}
 
-                    {cloudError && (
-                        <Text style={sharedStyles.error}>
-                            {cloudError}
+                    <View style={styles.cloudFeedback}>
+                        <Text
+                            accessibilityLiveRegion="polite"
+                            style={
+                                cloudError
+                                    ? sharedStyles.error
+                                    : sharedStyles.success
+                            }
+                        >
+                            {cloudError || cloudMessage || ''}
                         </Text>
-                    )}
-
-                    {cloudMessage && (
-                        <Text style={sharedStyles.success}>
-                            {cloudMessage}
-                        </Text>
-                    )}
+                    </View>
                 </View>
             </ScrollView>
         </KeyboardAvoidingView>
@@ -326,11 +356,60 @@ export default function ProfileScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+    content: {
+        gap: spacing.md,
+    },
+
+    profileFeedback: {
+        minHeight: 24,
+    },
+
     accountSection: {
-        marginTop: spacing.xl,
-        paddingTop: spacing.xl,
+        paddingTop: spacing.lg,
         borderTopWidth: 1,
         borderTopColor: colors.border,
         gap: spacing.md,
+    },
+
+    accountHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: spacing.md,
+    },
+
+    accountTitle: {
+        flex: 1,
+    },
+
+    signOutButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: spacing.sm,
+        minHeight: 48,
+        paddingHorizontal: spacing.md,
+        paddingVertical: spacing.sm,
+        borderWidth: 1,
+        borderColor: colors.danger,
+        borderRadius: radius.medium,
+    },
+
+    signOutText: {
+        color: colors.danger,
+        fontSize: fontSize.small,
+        fontWeight: fontWeight.medium,
+    },
+
+    signOutPressed: {
+        backgroundColor: colors.surface,
+    },
+
+    signOutDisabled: {
+        opacity: 0.4,
+    },
+
+    cloudFeedback: {
+        minHeight: 48,
     },
 });

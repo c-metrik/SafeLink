@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { AuthProvider } from './src/context/AuthContext';
 import { DeviceReadinessProvider } from './src/context/DeviceReadinessContext';
 import { navigationTheme } from './src/styles/navigationTheme';
+import { NavigationBar } from 'expo-navigation-bar';
 import { sharedStyles } from './src/styles/sharedStyles';
 import { colors, spacing } from './src/styles/theme';
 import RootNavigator from './src/navigation/RootNavigator';
@@ -72,16 +73,10 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <AuthProvider>
-        <DeviceReadinessProvider
-          isMonitoringEnabled={isMonitoringEnabled}
-        >
-          <NavigationContainer
-            ref={navigationRef}
-            theme={navigationTheme}
-            onReady={updateActiveScreen}
-            onStateChange={updateActiveScreen}
-          >
-            <StatusBar style="dark" />
+        <DeviceReadinessProvider isMonitoringEnabled={isMonitoringEnabled}>
+          <NavigationContainer ref={navigationRef} theme={navigationTheme} onReady={updateActiveScreen} onStateChange={updateActiveScreen}>
+            <StatusBar style="light" />
+            <NavigationBar style="light" />
             <RootNavigator />
           </NavigationContainer>
         </DeviceReadinessProvider>

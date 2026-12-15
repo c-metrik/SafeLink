@@ -38,7 +38,7 @@ function getReadinessPresentation(readiness) {
                     : 'Without location',
             description,
             backgroundColor: colors.disabled,
-            textColor: colors.sosReady,
+            textColor: colors.danger,
             disabled: false,
         };
     }
@@ -96,17 +96,17 @@ export function getSOSPresentation(readiness, operation) {
             };
 
         case SOS_STATES.UNCONFIRMED:
-            return {
-                title: 'SOS',
-                subtitle: result?.manual
-                    ? 'Manual SMS'
-                    : 'Sending unconfirmed',
-                description: result?.manual
-                    ? 'Transmission not verified'
-                    : undefined,
-                backgroundColor: colors.sosSending,
-                disabled: true,
-            };
+    return {
+        title: 'SOS',
+        subtitle: result?.manual
+            ? 'Manual SMS'
+            : 'Sending unconfirmed',
+        description: result?.manual
+            ? 'Transmission not verified'
+            : undefined,
+        backgroundColor: colors.sosSending,
+        disabled: true,
+    };
 
         default:
             return getReadinessPresentation(readiness);

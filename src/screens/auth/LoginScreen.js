@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, TextInput, Button, ScrollView, KeyboardAvoidingView, StyleSheet,} from 'react-native';
+import { View, Text, TextInput, Button, ScrollView, KeyboardAvoidingView, StyleSheet, } from 'react-native';
 import { getCloudErrorMessage } from '../../utils/errorMessages';
 import { Controller, useForm } from 'react-hook-form';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,7 +7,9 @@ import PasswordInput from '../../components/PasswordInput';
 import { login } from '../../services/authService';
 import { validateEmail, validateLoginPassword, } from '../../utils/validation';
 import { sharedStyles } from '../../styles/sharedStyles';
-import { spacing } from '../../styles/theme';
+import { spacing, colors, radius } from '../../styles/theme';
+import Feather from '@expo/vector-icons/Feather';
+
 
 export default function LoginScreen({ navigation }) {
     const insets = useSafeAreaInsets();
@@ -35,7 +37,10 @@ export default function LoginScreen({ navigation }) {
             navigation.goBack();
         } catch (error) {
             setError(
-                getCloudErrorMessage(error), 'Unable to sign in. Please try again.'
+                getCloudErrorMessage(
+                    error,
+                    'Unable to sign in. Please try again.'
+                )
             );
         } finally {
             setSubmitting(false);
@@ -56,16 +61,22 @@ export default function LoginScreen({ navigation }) {
                     },
                 ]}
             >
-                <Text style={sharedStyles.title}>
-                    Sign in
-                </Text>
+                <View style={styles.header}>
+                    <View style={styles.headerIcon}>
+                        <Feather
+                            name="log-in"
+                            size={32}
+                            color={colors.accent}
+                        />
+                    </View>
 
-                <Text style={sharedStyles.description}>
-                    Sign in to access your cloud backup.
-                </Text>
+                    <Text style={styles.headerDescription}>
+                        Sign in to access your cloud backup.
+                    </Text>
+                </View>
 
                 <View style={styles.field}>
-                    <Text style={sharedStyles.label}>
+                    <Text style={sharedStyles.label} placeholderTextColor={colors.textSecondary}>
                         Email
                     </Text>
 
@@ -85,6 +96,7 @@ export default function LoginScreen({ navigation }) {
                                 onChangeText={onChange}
                                 onBlur={onBlur}
                                 placeholder="Enter email"
+                                placeholderTextColor={colors.textSecondary}
                                 keyboardType="email-address"
                                 autoCapitalize="none"
                                 autoCorrect={false}
@@ -141,15 +153,48 @@ export default function LoginScreen({ navigation }) {
                     title={submitting ? 'Signing in...' : 'Sign in'}
                     onPress={handleSubmit(handleLogin)}
                     disabled={submitting}
+                    color={colors.primary}
                 />
 
+                <View style={styles.feedback}>
+                    <Text
+                        style={sharedStyles.error}
+                        accessibilityLiveRegion="polite"
+                    >
+                        {error || ''}
+                    </Text>
+                </View>
             </ScrollView>
         </KeyboardAvoidingView>
     );
 }
 
 const styles = StyleSheet.create({
+    header: {
+        alignItems: 'center',
+        gap: spacing.md,
+        marginBottom: spacing.md,
+    },
+
+    headerIcon: {
+        width: 72,
+        height: 72,
+        borderRadius: radius.large,
+        backgroundColor: colors.surface,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+
+    headerDescription: {
+        ...sharedStyles.description,
+        textAlign: 'center',
+    },
+
     field: {
         gap: spacing.sm,
+    },
+
+    feedback: {
+        minHeight: 48,
     },
 });

@@ -3,13 +3,6 @@ import Feather from '@expo/vector-icons/Feather';
 import { colors, spacing, fontSize, fontWeight, } from '../../styles/theme';
 
 
-const statusColors = {
-    success: colors.success,
-    warning: colors.warning,
-    danger: colors.danger,
-    neutral: colors.textSecondary,
-};
-
 export default function SOSStatusIndicator({
     icon,
     label,
@@ -43,6 +36,15 @@ export default function SOSStatusIndicator({
         </View>
     );
 }
+
+
+const statusColors = {
+    success: colors.success,
+    warning: colors.warning,
+    danger: colors.danger,
+    neutral: colors.textSecondary,
+};
+
 
 const styles = StyleSheet.create({
     container: {
