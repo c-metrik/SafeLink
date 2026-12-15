@@ -3,6 +3,20 @@ import { LOCATION_MAX_AGE, LOCATION_UPDATE_INTERVAL, LOCATION_MAX_ACCURACY, } fr
 import { openLocationSettings } from './deviceService';
 
 
+export async function resolveActivationLocation(location) {
+        if (!location) {
+            return null;
+        }
+
+        try {
+            const permission = await getLocationPermission();
+
+            return permission.granted ? location : null;
+        } catch {
+            return null;
+        }
+    }
+
 export async function getLocationPermission() {
     return await Location.getForegroundPermissionsAsync();
 }

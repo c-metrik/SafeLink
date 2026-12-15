@@ -1,6 +1,5 @@
 import { Pressable, StyleSheet } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
-
 import { colors, radius } from '../styles/theme';
 
 export default function IconButton({

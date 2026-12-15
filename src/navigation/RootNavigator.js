@@ -1,9 +1,8 @@
-import { Button } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import RegisterScreen from '../screens/auth/RegisterScreen';
 import { useAuth } from '../context/AuthContext';
 import CloudBackupScreen from '../screens/settings/CloudBackupScreen';
-
+import IconButton from '../components/IconButton';
 import SOSScreen from '../screens/emergency/SOSScreen';
 import SettingsNavigator from './SettingsNavigator';
 import EditContactScreen from '../screens/contacts/EditContactScreen';
@@ -23,9 +22,10 @@ export default function RootNavigator() {
         options={({ navigation }) => ({
           title: 'SafeLink',
           headerRight: () => (
-            <Button
-              title="Settings"
+            <IconButton
+              name="settings"
               onPress={() => navigation.navigate('Settings')}
+              accessibilityLabel="Settings"
             />
           ),
         })}
