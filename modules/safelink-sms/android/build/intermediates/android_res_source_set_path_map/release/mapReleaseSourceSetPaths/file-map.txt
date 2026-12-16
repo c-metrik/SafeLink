@@ -1,0 +1,9 @@
+com.cmetrik.safelink.sms.safelink-sms-pngs-0 /home/c-metrik/Documents/PycharmProjects/React Native Project/SafeLink/modules/safelink-sms/android/build/generated/res/pngs/release
+com.cmetrik.safelink.sms.safelink-sms-updated_navigation_xml-1 /home/c-metrik/Documents/PycharmProjects/React Native Project/SafeLink/modules/safelink-sms/android/build/generated/updated_navigation_xml/release
+com.cmetrik.safelink.sms.safelink-sms-mergeReleaseResources-2 /home/c-metrik/Documents/PycharmProjects/React Native Project/SafeLink/modules/safelink-sms/android/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
+com.cmetrik.safelink.sms.safelink-sms-mergeReleaseResources-3 /home/c-metrik/Documents/PycharmProjects/React Native Project/SafeLink/modules/safelink-sms/android/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
+com.cmetrik.safelink.sms.safelink-sms-release-4 /home/c-metrik/Documents/PycharmProjects/React Native Project/SafeLink/modules/safelink-sms/android/build/intermediates/merged_res/release/mergeReleaseResources
+com.cmetrik.safelink.sms.safelink-sms-release-5 /home/c-metrik/Documents/PycharmProjects/React Native Project/SafeLink/modules/safelink-sms/android/build/intermediates/packaged_res/release/packageReleaseResources
+com.cmetrik.safelink.sms.safelink-sms-main-6 /home/c-metrik/Documents/PycharmProjects/React Native Project/SafeLink/modules/safelink-sms/android/src/main/res
+com.cmetrik.safelink.sms.safelink-sms-release-7 /home/c-metrik/Documents/PycharmProjects/React Native Project/SafeLink/modules/safelink-sms/android/src/release/res
+gradleHome-0 /home/c-metrik/.gradle

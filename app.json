@@ -1,49 +1,54 @@
 {
-  "expo": {
-    "name": "SafeLink",
-    "slug": "SafeLink",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
-    "plugins": [
-      "expo-location",
-      "expo-sqlite",
-      "expo-secure-store",
-      "expo-font",
-      [
-        "expo-navigation-bar",
-        {
-          "enforceContrast": false,
-          "hidden": false,
-          "style": "light"
+    "expo": {
+        "name": "SafeLink",
+        "slug": "SafeLink",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "icon": "./assets/icon.png",
+        "userInterfaceStyle": "dark",
+        "plugins": [
+            "expo-location",
+            "expo-sqlite",
+            "expo-secure-store",
+            "expo-font",
+            [
+                "expo-navigation-bar",
+                {
+                    "enforceContrast": false,
+                    "hidden": false,
+                    "style": "light"
+                }
+            ]
+        ],
+        "ios": {
+            "supportsTablet": true
+        },
+        "android": {
+            "adaptiveIcon": {
+                "backgroundColor": "#E6F4FE",
+                "foregroundImage": "./assets/android-icon-foreground.png",
+                "backgroundImage": "./assets/android-icon-background.png",
+                "monochromeImage": "./assets/android-icon-monochrome.png"
+            },
+            "package": "com.cmetrik.safelink",
+            "permissions": [
+                "android.permission.ACCESS_COARSE_LOCATION",
+                "android.permission.ACCESS_FINE_LOCATION",
+                "android.permission.SEND_SMS",
+                "android.permission.READ_PHONE_STATE",
+                "android.permission.VIBRATE"
+            ],
+            "blockedPermissions": [
+                "android.permission.WRITE_CONTACTS",
+                "android.permission.READ_EXTERNAL_STORAGE",
+                "android.permission.WRITE_EXTERNAL_STORAGE",
+                "android.permission.SYSTEM_ALERT_WINDOW",
+                "android.permission.USE_BIOMETRIC",
+                "android.permission.USE_FINGERPRINT"
+            ]
+        },
+        "web": {
+            "favicon": "./assets/favicon.png"
         }
-      ]
-    ],
-    "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "package": "com.cmetrik.safelink",
-      "permissions": [
-        "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.ACCESS_FINE_LOCATION",
-        "android.permission.SEND_SMS",
-        "android.permission.READ_PHONE_STATE",
-        "android.permission.VIBRATE"
-      ]
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
-    "blockedPermissions": [
-      "android.permission.WRITE_CONTACTS"
-    ]
-  }
+    }
 }
