@@ -12,75 +12,76 @@ import { colors, spacing } from './src/styles/theme';
 import RootNavigator from './src/navigation/RootNavigator';
 import { initializeDatabase } from './src/services/databaseService';
 
+
 export default function App() {
-  const [isReady, setIsReady] = useState(false);
-  const [error, setError] = useState(null);
-  const navigationRef = useNavigationContainerRef();
+    const [isReady, setIsReady] = useState(false);
+    const [error, setError] = useState(null);
+    const navigationRef = useNavigationContainerRef();
 
-  const [activeScreen, setActiveScreen] = useState(null);
-  function updateActiveScreen() {
-    const route = navigationRef.getCurrentRoute();
+    const [activeScreen, setActiveScreen] = useState(null);
+    function updateActiveScreen() {
+        const route = navigationRef.getCurrentRoute();
 
-    setActiveScreen(route?.name ?? null);
-  }
-
-  const isMonitoringEnabled =
-    activeScreen === 'SOS' ||
-    activeScreen === 'Device';
-
-  useEffect(() => {
-    async function initialize() {
-      try {
-        await initializeDatabase();
-        setIsReady(true);
-      } catch (error) {
-        console.error('Database initialization failed:', error.stack);
-        setError('Unable to initialize local storage.');
-      }
+        setActiveScreen(route?.name ?? null);
     }
 
-    initialize();
-  }, []);
+    const isMonitoringEnabled =
+        activeScreen === 'SOS' ||
+        activeScreen === 'Device';
 
-  if (error) {
+    useEffect(() => {
+        async function initialize() {
+            try {
+                await initializeDatabase();
+                setIsReady(true);
+            } catch (error) {
+                console.error('Database initialization failed:', error.stack);
+                setError('Unable to initialize local storage.');
+            }
+        }
+
+        initialize();
+    }, []);
+
+    if (error) {
+        return (
+            <View style={[
+                sharedStyles.container,
+                sharedStyles.centered,
+                { gap: spacing.md }
+            ]}>
+                <Text>{error}</Text>
+            </View>
+        );
+    }
+
+    if (!isReady) {
+        return (
+            <View style={[
+                sharedStyles.container,
+                sharedStyles.centered,
+                { gap: spacing.md }
+            ]}>
+                <ActivityIndicator
+                    size="large"
+                    color={colors.primary}
+                />
+                <Text>Preparing SafeLink...</Text>
+            </View>
+        );
+    }
+
     return (
-      <View style={[
-        sharedStyles.container,
-        sharedStyles.centered,
-        { gap: spacing.md }
-      ]}>
-        <Text>{error}</Text>
-      </View>
+        <SafeAreaProvider>
+            <AuthProvider>
+                <DeviceReadinessProvider isMonitoringEnabled={isMonitoringEnabled}>
+                    <NavigationContainer ref={navigationRef} theme={navigationTheme} onReady={updateActiveScreen} onStateChange={updateActiveScreen}>
+                        <StatusBar style="light" />
+                        <NavigationBar style="light" />
+                        <RootNavigator />
+                    </NavigationContainer>
+                </DeviceReadinessProvider>
+            </AuthProvider>
+        </SafeAreaProvider>
     );
-  }
-
-  if (!isReady) {
-    return (
-      <View style={[
-        sharedStyles.container,
-        sharedStyles.centered,
-        { gap: spacing.md }
-      ]}>
-        <ActivityIndicator
-          size="large"
-          color={colors.primary}
-        />
-        <Text>Preparing SafeLink...</Text>
-      </View>
-    );
-  }
-
-  return (
-    <SafeAreaProvider>
-      <AuthProvider>
-        <DeviceReadinessProvider isMonitoringEnabled={isMonitoringEnabled}>
-          <NavigationContainer ref={navigationRef} theme={navigationTheme} onReady={updateActiveScreen} onStateChange={updateActiveScreen}>
-            <StatusBar style="light" />
-            <NavigationBar style="light" />
-            <RootNavigator />
-          </NavigationContainer>
-        </DeviceReadinessProvider>
-      </AuthProvider>
-    </SafeAreaProvider>
-  );
 }

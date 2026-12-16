@@ -2,6 +2,7 @@ import { PermissionsAndroid } from 'react-native';
 import { requestSmsPermission, requestPhoneStatePermission, openAppSettings, } from './deviceService';
 import { getLocationPermission, requestLocationPermission, } from './locationService';
 
+
 async function resolveAndroidPermission(requestPermission) {
     const result = await requestPermission();
 

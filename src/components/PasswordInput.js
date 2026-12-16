@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { View, TextInput, StyleSheet } from 'react-native';
-
 import IconButton from './IconButton';
 import { colors, spacing, fontSize } from '../styles/theme';
 import { sharedStyles } from '../styles/sharedStyles';
+
 
 export default function PasswordInput({
     value,

@@ -1,6 +1,7 @@
 import * as Contacts from 'expo-contacts';
 import { normalizePhoneNumber } from '../utils/validation';
 
+
 export async function requestContactsPermission() {
     const permission = await Contacts.getPermissionsAsync();
 

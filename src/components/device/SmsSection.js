@@ -3,6 +3,7 @@ import StatusRow from '../StatusRow';
 import ResolutionButton from './ResolutionButton';
 import { resolveSmsPermission, } from '../../services/permissionService';
 
+
 export default function SmsSection({
     deviceStatus,
     transmissionMode,

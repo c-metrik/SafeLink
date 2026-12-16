@@ -1,6 +1,6 @@
 import { PermissionsAndroid, Linking } from 'react-native';
-
 import SafelinkSms from '../../modules/safelink-sms/src/SafelinkSmsModule';
+
 
 export async function isSmsSupported() {
     return await SafelinkSms.isSmsSupported();
@@ -37,7 +37,6 @@ export async function requestPhoneStatePermission() {
         PermissionsAndroid.PERMISSIONS.READ_PHONE_STATE
     );
 }
-
 
 export async function getDeviceStatus() {
     const [

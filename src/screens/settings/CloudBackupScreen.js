@@ -13,7 +13,7 @@ export default function CloudBackupScreen() {
     const { user } = useAuth();
     const { snapshot, loading, refreshing, error, refresh, } = useCloudBackup();
 
-    
+
     if (loading) {
         return (
             <View style={sharedStyles.centered}>

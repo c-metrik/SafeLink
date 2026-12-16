@@ -2,6 +2,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import { colors, spacing, fontSize, fontWeight, } from '../styles/theme';
 
+
 export default function StatusRow({ icon, label, value, status = 'neutral', description, }) {
     const statusColors = {
         success: colors.success,

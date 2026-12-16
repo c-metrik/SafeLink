@@ -2,6 +2,7 @@ import * as SMS from 'expo-sms';
 import SafelinkSms from '../../modules/safelink-sms/src/SafelinkSmsModule';
 import { generateId } from '../utils/idGenerator';
 
+
 export async function isSmsComposerAvailable() {
     return await SMS.isAvailableAsync();
 }

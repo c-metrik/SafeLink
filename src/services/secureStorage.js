@@ -1,5 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
 
+
 export const secureStorage = {
     async getItem(key) {
         return await SecureStore.getItemAsync(key);

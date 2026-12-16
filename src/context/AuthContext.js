@@ -1,16 +1,6 @@
-import {
-    createContext,
-    useContext,
-    useEffect,
-    useState,
-} from 'react';
-
+import { createContext, useContext, useEffect, useState, } from 'react';
 import { AppState } from 'react-native';
-
-import {
-    supabase,
-    isCloudConfigured,
-} from '../services/supabaseClient';
+import { supabase, isCloudConfigured, } from '../services/supabaseClient';
 
 const AuthContext = createContext(null);
 

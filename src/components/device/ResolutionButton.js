@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button, Alert } from 'react-native';
 import { colors } from '../../styles/theme';
 
+
 export default function ResolutionButton({
     title,
     onAction,

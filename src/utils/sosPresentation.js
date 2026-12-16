@@ -2,8 +2,8 @@ import { SOS_STATES } from '../constants/sosStates';
 import { SOS_HOLD_DURATION } from '../constants/appConfig';
 import { colors } from '../styles/theme';
 
-const HOLD_DESCRIPTION = `Hold for ${SOS_HOLD_DURATION / 1000} seconds`;
 
+const HOLD_DESCRIPTION = `Hold for ${SOS_HOLD_DURATION / 1000} seconds`;
 
 function getReadinessPresentation(readiness) {
     if (readiness.isPreparing) {
@@ -96,17 +96,17 @@ export function getSOSPresentation(readiness, operation) {
             };
 
         case SOS_STATES.UNCONFIRMED:
-    return {
-        title: 'SOS',
-        subtitle: result?.manual
-            ? 'Manual SMS'
-            : 'Sending unconfirmed',
-        description: result?.manual
-            ? 'Transmission not verified'
-            : undefined,
-        backgroundColor: colors.sosSending,
-        disabled: true,
-    };
+            return {
+                title: 'SOS',
+                subtitle: result?.manual
+                    ? 'Manual SMS'
+                    : 'Sending unconfirmed',
+                description: result?.manual
+                    ? 'Transmission not verified'
+                    : undefined,
+                backgroundColor: colors.sosSending,
+                disabled: true,
+            };
 
         default:
             return getReadinessPresentation(readiness);

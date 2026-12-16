@@ -3,6 +3,7 @@ import { isValidLocation } from '../services/locationService';
 import { LOCATION_MAX_AGE } from '../constants/appConfig';
 import { formatLocationAge } from './locationAge';
 
+
 function formatCoordinates(location) {
     const { latitude, longitude } = location.coords;
 

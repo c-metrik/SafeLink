@@ -1,5 +1,6 @@
 import { requireSupabase } from './supabaseClient';
 
+
 export async function uploadRemoteSnapshot(snapshot) {
     const client = requireSupabase();
 

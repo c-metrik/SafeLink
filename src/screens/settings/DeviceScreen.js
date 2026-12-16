@@ -9,61 +9,62 @@ import ConfigurationSection from '../../components/device/ConfigurationSection';
 import { sharedStyles } from '../../styles/sharedStyles';
 import { spacing } from '../../styles/theme';
 
+
 export default function DeviceScreen({ navigation }) {
-  const readiness = useReadiness();
-  const insets = useSafeAreaInsets();
+    const readiness = useReadiness();
+    const insets = useSafeAreaInsets();
 
-  return (
-    <ScrollView
-      style={sharedStyles.container}
-      contentContainerStyle={[
-        sharedStyles.content,
-        {
-          gap: spacing.lg,
-          paddingBottom: spacing.xl + insets.bottom,
-        },
-      ]}
-    >
-      <Text style={sharedStyles.title}>
-        Device status:
-      </Text>
+    return (
+        <ScrollView
+            style={sharedStyles.container}
+            contentContainerStyle={[
+                sharedStyles.content,
+                {
+                    gap: spacing.lg,
+                    paddingBottom: spacing.xl + insets.bottom,
+                },
+            ]}
+        >
+            <Text style={sharedStyles.title}>
+                Device status:
+            </Text>
 
-      <ReadinessSummary
-        isPreparing={readiness.isPreparing}
-        canActivateSOS={readiness.canActivateSOS}
-        blockingReasons={readiness.blockingReasons}
-        transmissionMode={readiness.transmissionMode}
-        locationState={readiness.locationState}
-      />
+            <ReadinessSummary
+                isPreparing={readiness.isPreparing}
+                canActivateSOS={readiness.canActivateSOS}
+                blockingReasons={readiness.blockingReasons}
+                transmissionMode={readiness.transmissionMode}
+                locationState={readiness.locationState}
+            />
 
-      <CellularSection
-        deviceStatus={readiness.deviceStatus}
-        deviceError={readiness.deviceError}
-      />
+            <CellularSection
+                deviceStatus={readiness.deviceStatus}
+                deviceError={readiness.deviceError}
+            />
 
-      <SmsSection
-        deviceStatus={readiness.deviceStatus}
-        transmissionMode={readiness.transmissionMode}
-        deviceError={readiness.deviceError}
-      />
+            <SmsSection
+                deviceStatus={readiness.deviceStatus}
+                transmissionMode={readiness.transmissionMode}
+                deviceError={readiness.deviceError}
+            />
 
-      <LocationSection
-        location={readiness.location}
-        locationAge={readiness.locationAge}
-        locationState={readiness.locationState}
-        locationStatus={readiness.locationStatus}
-        locationError={readiness.locationError}
-        locationWatcherError={readiness.locationWatcherError}
-      />
+            <LocationSection
+                location={readiness.location}
+                locationAge={readiness.locationAge}
+                locationState={readiness.locationState}
+                locationStatus={readiness.locationStatus}
+                locationError={readiness.locationError}
+                locationWatcherError={readiness.locationWatcherError}
+            />
 
-      <ConfigurationSection
-        profile={readiness.profile}
-        contacts={readiness.contacts}
-        isPreparing={readiness.isPreparing}
-        error={readiness.error}
-        onConfigureContacts={() => navigation.navigate('Contacts')}
-        onConfigureProfile={() => navigation.navigate('Profile')}
-      />
-    </ScrollView>
-  );
+            <ConfigurationSection
+                profile={readiness.profile}
+                contacts={readiness.contacts}
+                isPreparing={readiness.isPreparing}
+                error={readiness.error}
+                onConfigureContacts={() => navigation.navigate('Contacts')}
+                onConfigureProfile={() => navigation.navigate('Profile')}
+            />
+        </ScrollView>
+    );
 }

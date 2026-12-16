@@ -1,25 +1,13 @@
 import { useState } from 'react';
-import {
-    View,
-    Text,
-    ScrollView,
-    KeyboardAvoidingView,
-    Pressable,
-    StyleSheet,
-} from 'react-native';
-
+import { View, Text, ScrollView, KeyboardAvoidingView, Pressable, StyleSheet, } from 'react-native';
 import ContactForm from '../../components/ContactForm';
 import { addContact } from '../../services/databaseService';
 import { generateId } from '../../utils/idGenerator';
 import { sharedStyles } from '../../styles/sharedStyles';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ContactAvatar from '../../components/ContactAvatar';
+import { colors, spacing, radius, } from '../../styles/theme';
 
-import {
-    colors,
-    spacing,
-    radius,
-} from '../../styles/theme';
 
 export default function ImportContactScreen({ route, navigation }) {
     const { name, phones } = route.params;
@@ -57,7 +45,7 @@ export default function ImportContactScreen({ route, navigation }) {
             behavior="height"
         >
             <ScrollView
-                contentContainerStyle={[sharedStyles.content,{paddingBottom: spacing.xl + insets.bottom,},]}
+                contentContainerStyle={[sharedStyles.content, { paddingBottom: spacing.xl + insets.bottom, },]}
                 keyboardShouldPersistTaps="handled"
             >
                 <View style={styles.contactHeader}>

@@ -3,6 +3,7 @@ import { uploadRemoteSnapshot, fetchRemoteSnapshot, } from './supabaseService';
 import { requireInternetConnection, } from './networkService';
 import { validateSnapshot } from '../utils/validation';
 
+
 export async function backupToCloud() {
     await requireInternetConnection();
 
@@ -19,7 +20,7 @@ export async function backupToCloud() {
 
 export async function restoreFromCloud() {
     await requireInternetConnection();
-    
+
     const snapshot = await fetchRemoteSnapshot();
 
     if (snapshot === null) {

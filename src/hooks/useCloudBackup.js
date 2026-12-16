@@ -1,8 +1,8 @@
 import { useState, useCallback, useEffect } from 'react';
-
 import { fetchRemoteSnapshot } from '../services/supabaseService';
 import { requireInternetConnection } from '../services/networkService';
 import { getCloudErrorMessage } from '../utils/errorMessages';
+
 
 export function useCloudBackup() {
     const [snapshot, setSnapshot] = useState(null);

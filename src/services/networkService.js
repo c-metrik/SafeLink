@@ -1,5 +1,6 @@
 import NetInfo from '@react-native-community/netinfo';
 
+
 export async function requireInternetConnection() {
     const state = await NetInfo.fetch();
 

@@ -1,27 +1,11 @@
 import { useEffect, useState } from 'react';
-import {
-    View,
-    Text,
-    ScrollView,
-    KeyboardAvoidingView,
-    ActivityIndicator,
-    StyleSheet,
-} from 'react-native';
-
+import { View, Text, ScrollView, KeyboardAvoidingView, ActivityIndicator, StyleSheet, } from 'react-native';
 import ContactForm from '../../components/ContactForm';
 import ContactAvatar from '../../components/ContactAvatar';
-
-import {
-    getContactById,
-    updateContact,
-} from '../../services/databaseService';
-
+import { getContactById, updateContact, } from '../../services/databaseService';
 import { sharedStyles } from '../../styles/sharedStyles';
+import { colors, spacing, } from '../../styles/theme';
 
-import {
-    colors,
-    spacing,
-} from '../../styles/theme';
 
 export default function EditContactScreen({ route, navigation }) {
     const { contactId } = route.params;

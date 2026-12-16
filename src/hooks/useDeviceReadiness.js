@@ -7,6 +7,7 @@ import { isSmsComposerAvailable, } from '../services/smsService';
 import { DEVICE_CHECK_INTERVAL, LOCATION_UPDATE_INTERVAL, LOCATION_TIMEOUT, LOCATION_MAX_AGE, } from '../constants/appConfig';
 import { getLocationAge } from '../utils/locationAge';
 
+
 export function useDeviceReadiness(isMonitoringEnabled) {
 
     const [appState, setAppState] = useState(AppState.currentState);

@@ -37,14 +37,12 @@ export default function SOSStatusIndicator({
     );
 }
 
-
 const statusColors = {
     success: colors.success,
     warning: colors.warning,
     danger: colors.danger,
     neutral: colors.textSecondary,
 };
-
 
 const styles = StyleSheet.create({
     container: {

@@ -4,6 +4,7 @@ import ResolutionButton from './ResolutionButton';
 import { openAirplaneModeSettings, openNetworkSettings, } from '../../services/deviceService';
 import { resolvePhoneStatePermission, } from '../../services/permissionService';
 
+
 export default function CellularSection({
     deviceStatus,
     deviceError,

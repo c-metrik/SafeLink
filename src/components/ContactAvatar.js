@@ -1,11 +1,6 @@
 import { View, Text, StyleSheet } from 'react-native';
+import { colors, radius, fontSize, fontWeight, } from '../styles/theme';
 
-import {
-    colors,
-    radius,
-    fontSize,
-    fontWeight,
-} from '../styles/theme';
 
 export default function ContactAvatar({ name }) {
     const initial = name?.trim().charAt(0).toUpperCase() || '?';

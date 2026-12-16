@@ -1,12 +1,6 @@
 import { StyleSheet } from 'react-native';
+import { colors, spacing, fontSize, fontWeight, radius, } from './theme';
 
-import {
-    colors,
-    spacing,
-    fontSize,
-    fontWeight,
-    radius,
-} from './theme';
 
 export const sharedStyles = StyleSheet.create({
     container: {

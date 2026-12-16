@@ -9,7 +9,6 @@ import { formatEmergencySms } from '../utils/smsFormatter';
 import { getLocationAge } from '../utils/locationAge';
 
 
-
 function classifyTransmissionResult(result) {
     if (
         result.total > 0 &&
@@ -36,7 +35,6 @@ function provideSubmissionFeedback() {
         return null;
     }
 }
-
 
 export function useSOS() {
     const readiness = useReadiness();
@@ -82,11 +80,7 @@ export function useSOS() {
             'change',
             (nextState) => {
                 if (nextState !== 'active') {
-                    cancelActivation();
-
-                    // Invalidate preparation that has not yet
-                    // reached the transmission service.
-                    activationSnapshot.current = null;
+                    cancelPendingActivation();
                 }
             }
         );
@@ -134,6 +128,11 @@ export function useSOS() {
         );
 
         setState(SOS_STATES.IDLE);
+    }
+
+    function cancelPendingActivation() {
+        cancelActivation();
+        activationSnapshot.current = null;
     }
 
     function startActivation() {
@@ -241,7 +240,7 @@ export function useSOS() {
             } else {
                 await openSmsComposer(snapshot.contacts, message);
 
-                setResult({manual: true});
+                setResult({ manual: true });
 
                 setState(SOS_STATES.UNCONFIRMED);
             }
@@ -282,5 +281,6 @@ export function useSOS() {
         startActivation,
         cancelActivation,
         resetOperation,
+        cancelPendingActivation,
     };
 }

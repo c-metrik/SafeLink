@@ -1,12 +1,8 @@
 import { View, Text, StyleSheet } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import { getPasswordRequirements } from '../utils/validation';
+import { colors, spacing, fontSize, } from '../styles/theme';
 
-import {
-    colors,
-    spacing,
-    fontSize,
-} from '../styles/theme';
 
 export default function PasswordRequirements({ password = '' }) {
     const requirements = getPasswordRequirements(password);

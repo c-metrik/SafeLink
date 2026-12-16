@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native';
 import { colors, spacing, fontSize, } from '../styles/theme';
 
+
 export default function DetailRow({ label, value }) {
     return (
         <View style={styles.row}>
