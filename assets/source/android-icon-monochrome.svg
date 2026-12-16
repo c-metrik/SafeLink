@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1024" height="1024"
+     viewBox="0 0 1024 1024">
+
+    <circle cx="512" cy="512" r="294"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="16"/>
+
+    <mask id="sos">
+        <circle cx="512" cy="512" r="256"
+                fill="#FFFFFF"/>
+
+        <text x="512" y="512"
+              dy=".35em"
+              text-anchor="middle"
+              font-family="Ubuntu, sans-serif"
+              font-size="180"
+              font-weight="bold"
+              fill="#000000">SOS</text>
+    </mask>
+
+    <circle cx="512" cy="512" r="256"
+            fill="#FFFFFF"
+            mask="url(#sos)"/>
+</svg>

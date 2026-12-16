@@ -1,4 +1,4 @@
-import { Pressable, Text, StyleSheet, useWindowDimensions, } from 'react-native';
+import { Pressable, View, Text, StyleSheet, useWindowDimensions, } from 'react-native';
 import { colors, spacing, fontSize, fontWeight, radius, } from '../../styles/theme';
 
 
@@ -19,11 +19,10 @@ export default function SOSButton({
     return (
         <Pressable
             style={[
-                styles.button,
+                styles.outerRing,
                 {
                     width: size,
                     height: size,
-                    backgroundColor,
                 },
             ]}
             disabled={disabled}
@@ -37,37 +36,46 @@ export default function SOSButton({
             }
             accessibilityState={{ disabled }}
         >
-            <Text style={[styles.title, { color: textColor }]}>
-                {title}
-            </Text>
-
-            {subtitle && (
-                <Text
-                    style={[
-                        styles.subtitle,
-                        { color: textColor },
-                    ]}
-                >
-                    {subtitle}
+            <View style={[styles.button, { backgroundColor }]}>
+                <Text style={[styles.title, { color: textColor }]}>
+                    {title}
                 </Text>
-            )}
 
-            {description && (
-                <Text
-                    style={[
-                        styles.description,
-                        { color: textColor },
-                    ]}
-                >
-                    {description}
-                </Text>
-            )}
+                {subtitle && (
+                    <Text
+                        style={[
+                            styles.subtitle,
+                            { color: textColor },
+                        ]}
+                    >
+                        {subtitle}
+                    </Text>
+                )}
+
+                {description && (
+                    <Text
+                        style={[
+                            styles.description,
+                            { color: textColor },
+                        ]}
+                    >
+                        {description}
+                    </Text>
+                )}
+            </View>
         </Pressable>
     );
 }
 
 const styles = StyleSheet.create({
+    outerRing: {
+        borderRadius: radius.full,
+        borderWidth: 4,
+        borderColor: colors.brand,
+        padding: spacing.sm,
+    },
     button: {
+        flex: 1,
         borderRadius: radius.full,
         justifyContent: 'center',
         alignItems: 'center',
