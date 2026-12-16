@@ -1,12 +1,13 @@
 import { useState, useRef, useEffect } from 'react';
 import { useReadiness } from '../context/DeviceReadinessContext';
 import { SOS_STATES } from '../constants/sosStates';
-import { SOS_HOLD_DURATION } from '../constants/appConfig';
-import { AppState } from 'react-native';
+import { SOS_HOLD_DURATION, SOS_VIBRATION_DURATION } from '../constants/appConfig';
+import { AppState, Vibration } from 'react-native';
 import { resolveActivationLocation, } from '../services/locationService';
 import { sendEmergencySms, openSmsComposer, isSmsComposerAvailable, } from '../services/smsService';
 import { formatEmergencySms } from '../utils/smsFormatter';
 import { getLocationAge } from '../utils/locationAge';
+
 
 
 function classifyTransmissionResult(result) {
@@ -27,6 +28,15 @@ function classifyTransmissionResult(result) {
 
     return SOS_STATES.FAILED;
 }
+
+function provideSubmissionFeedback() {
+    try {
+        Vibration.vibrate(SOS_VIBRATION_DURATION);
+    } catch (error) {
+        return null;
+    }
+}
+
 
 export function useSOS() {
     const readiness = useReadiness();
@@ -222,7 +232,8 @@ export function useSOS() {
             if (snapshot.transmissionMode === 'automatic') {
                 const transmissionResult = await sendEmergencySms(
                     snapshot.contacts,
-                    message
+                    message,
+                    provideSubmissionFeedback
                 );
 
                 setResult(transmissionResult);

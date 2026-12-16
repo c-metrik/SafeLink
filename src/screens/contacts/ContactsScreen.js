@@ -127,7 +127,7 @@ export default function ContactsScreen({ navigation }) {
               Trusted contacts
             </Text>
 
-            <Text style={sharedStyles.counter}>
+            <Text style={sharedStyles.description}>
               Recipients of your emergency SMS.
             </Text>
 

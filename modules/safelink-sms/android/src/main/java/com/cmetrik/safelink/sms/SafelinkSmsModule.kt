@@ -22,6 +22,7 @@ import java.util.UUID
 class SafelinkSmsModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("SafelinkSms")
+    Events("onSmsSubmitted")
 
     AsyncFunction("isSmsSupported") {
       val context = appContext.reactContext
@@ -67,7 +68,7 @@ class SafelinkSmsModule : Module() {
     }
 
     AsyncFunction("sendSMS") {
-      phoneNumber: String, message: String, promise: Promise ->
+      phoneNumber: String, message: String, operationId: String, promise: Promise ->
 
       val context = appContext.reactContext
         ?: throw IllegalStateException("Android context unavailable")
@@ -162,7 +163,13 @@ class SafelinkSmsModule : Module() {
           )
         } catch (e: Exception) {
           finish("failed")
+          return@post
         }
+
+        sendEvent(
+          "onSmsSubmitted",
+          mapOf("operationId" to operationId)
+        )
       }
     }
   }
