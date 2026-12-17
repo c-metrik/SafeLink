@@ -8,7 +8,7 @@
 
 SafeLink is an offline-first Android application that allows a user to send an SOS message with their location to up to five preconfigured trusted contacts by holding a single button for three seconds. Its primary function uses the device's cellular SMS capability rather than a cloud notification service. The recipient does not need SafeLink, an account, or an installed third-party application to read the message.
 
-Developed as a **React Native Exam Project — December 2026**. The project is a working MVP and a foundation for a personal safety application, not a certified emergency communication system.
+Developed as a **SoftUni React Native Exam Project — December 2026**. The project is a working MVP and a foundation for a personal safety application, not a certified emergency communication system.
 
 ## Project links
 
@@ -16,8 +16,6 @@ Developed as a **React Native Exam Project — December 2026**. The project is a
 - **Repository:** [github.com/c-metrik/SafeLink](https://github.com/c-metrik/SafeLink)
 - **Platform:** Android (minimum SDK 24 / Android 7.0; tested on a physical Android device)
 - **Backend:** Supabase Auth and PostgreSQL for optional account backup and restoration
-
-> Release preparation note: version `v1.0.0` has been created. Verify the APK asset filename and unauthenticated download after changing the repository visibility, then remove this note before submission.
 
 > **Safety notice:** SafeLink contacts private people chosen by the user; it does not dispatch emergency services or guarantee delivery. Use official emergency channels whenever possible (112 in Bulgaria and the EU [11]). Do not rely on this MVP as the only means of calling for help. Initial setup, permission checks and a test with consenting contacts should be completed before an emergency.
 
@@ -191,6 +189,12 @@ SafeLink/
 Screen components render the interface; services deal with external APIs or local data; hooks and context coordinate lifecycle and state; utilities perform focused transformations. `useSOS` owns the activation lifecycle rather than mixing timers and transmission logic into the button component. `getSOSPresentation` maps the internal operation state and device readiness to the button's appearance; the reusable `SOSButton` handles rendering and press events. Centralized design tokens keep colors, typography, spacing and radii consistent across screens.
 
 ## 5. Emergency workflow and SOS button states
+
+![SafeLink SOS button states](docs/images/sos-button-states.png)
+
+*Figure: All eleven SOS button presentation states, illustrating
+device readiness, location availability, activation progress
+and transmission outcomes.*
 
 The SOS button is SafeLink's principal interaction. Its appearance is not a simple toggle: it is derived from two cooperating sets of information — **device readiness** and **the state of an active transmission**. A grey button is not always disabled; the accompanying label determines whether safe activation is available in a degraded mode.
 
